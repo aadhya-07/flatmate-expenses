@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/*
+ * Flatmate Expenses — design tokens from the real Stitch export
+ * (design/stitch-zip and design/stitch-zip-1: shared_notebook/DESIGN.md
+ * "Shared Notebook" and shared_ledger/DESIGN.md "Shared Ledger", plus
+ * each screen's code.html tailwind.config — the configs are ground
+ * truth where they conflict with the DESIGN.md prose, see
+ * docs/DESIGN-AUDIT.md).
+ * Light and Dark are two different palettes, not one inverted palette,
+ * so both token sets are defined explicitly. Dark mode is class-based
+ * (.dark on <html>) so Settings can offer System / Light / Dark.
+ *
+ * Light (prose + home code.html config): bg #F7F6F3, cards #FFFFFF,
+ * border #E6E3DC, text #1B1B1F, muted #5C5C66, primary #4B47C9,
+ * owed #1A7F54, owe #B93A26, warning #8F5A00 on #FEF7EC, danger #B3261E.
+ * (DESIGN.md frontmatter lists surface #FAF9F6 and primary #322BB1 —
+ * those are the Material scheme tokens; the rendered screens use
+ * #F7F6F3 as the canvas and #4B47C9 as the accent.)
+ * Dark (prose): bg #141417, cards #1E1E23, elevated #26262D,
+ * border #2C2C33, text #ECECF1, muted #A6A6B2, accent #9A98F5,
+ * owed #4FD1A0, owe #FF8A75, warning #F2B84B, danger #FF8077.
+ * (Frontmatter lists surface/background #131316; prose + app use #141417.)
+ *
+ * Radii: cards 14px light / 16px dark (--radius-card); inputs and
+ * buttons 12px light / 8px dark (--radius-lg); sheets 20px top;
+ * chips/FAB full. Dark code.html config says cards 12px (rounded-xl)
+ * — prose's 16px is kept instead, see DESIGN-AUDIT.md.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f7f6f3;
+  --surface: #ffffff;
+  --surface-muted: #f4f3f0;
+  --foreground: #1b1b1f;
+  --muted: #5c5c66;
+  --border: #e6e3dc;
+  --primary: #4b47c9;
+  --primary-foreground: #ffffff;
+  --primary-soft: #f2efff;
+  --owed: #1a7f54;
+  --owe: #b93a26;
+  --warning: #8f5a00;
+  --warning-bg: #fef7ec;
+  --danger: #b3261e;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #141417;
+  --surface: #1e1e23;
+  --surface-muted: #26262d;
+  --foreground: #ececf1;
+  --muted: #a6a6b2;
+  --border: #2c2c33;
+  --primary: #9a98f5;
+  --primary-foreground: #141417;
+  --primary-soft: #2a2a3d;
+  --owed: #4fd1a0;
+  --owe: #ff8a75;
+  --warning: #f2b84b;
+  --warning-bg: #2e2718;
+  --danger: #ff8077;
+  /* Dark radii (Shared Ledger Shapes): cards 16px, inputs/buttons 8px. */
+  --radius-card: 1rem;
+  --radius-lg: 0.5rem;
+}
+
+@theme {
+  /* Card radius: 14px light (Shared Notebook Shapes), 16px dark. */
+  --radius-card: 0.875rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-owed: var(--owed);
+  --color-owe: var(--owe);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  /* Shared Ledger OpenType requirement: fixed-width figures plus
+   * Inter's unambiguous glyphs (cv05: slashed zero / tailed l,
+   * cv11: single-storey a) on every balance, row and timestamp.
+   * "tnum" keeps the tabular figures the light system also requires;
+   * font-feature-settings subsumes font-variant-numeric here. */
+  font-feature-settings: "tnum" 1, "cv05" 1, "cv11" 1;
+}
+
+/* Accessibility (Phase 10, PRD §7): visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Glass effects off (Phase 10): the frosted tab bar becomes solid. */
+html[data-glass="off"] .glass-bar {
+  backdrop-filter: none;
+  background: var(--surface);
+}
+
+/* Reduced motion (Phase 10): no animation or smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
